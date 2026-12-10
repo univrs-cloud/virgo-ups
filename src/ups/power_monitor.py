@@ -3,12 +3,12 @@ import logging
 import struct
 import subprocess
 import time
-import smbus
 
 from datetime import datetime, timezone
 from threading import Thread, Lock
 
 from gpiozero import OutputDevice
+from smbus2 import SMBus
 
 from .settings import is_development
 
@@ -93,7 +93,7 @@ class SystemPower:
             button: Button instance that detects power source state (pressed = grid, released = battery)
         """
         try:
-            self.bus = smbus.SMBus(I2C_BUS_PORT)
+            self.bus = SMBus(I2C_BUS_PORT)
         except (OSError, IOError) as e:
             raise UpsNotDetectedError(
                 f"I2C bus {I2C_BUS_PORT} (/dev/i2c-{I2C_BUS_PORT}) is unavailable ({repr(e)}); "
